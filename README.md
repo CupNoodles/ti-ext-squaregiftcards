@@ -1,5 +1,24 @@
 ## Square Gift Cards
 
+> **Known issues (TastyIgniter v3 version). Do not use this version on a live shop.** It is no
+> longer maintained. For TastyIgniter v4, use the `master` branch, which redoes the payment flow.
+>
+> - **Gift cards are most likely never charged.** Checkout only charges the card when the gift card
+>   order total is greater than zero, but the gift card is stored as a negative (discount) total, so
+>   the charge is skipped. The customer gets the discount and the card keeps its balance.
+> - **Charges that do go through are never completed.** Square requires gift card payments to be
+>   made with `autocomplete` off, and this version never calls Square's CompletePayment. Square
+>   cancels uncompleted payments after its delay (7 days by default), so the balance goes back on
+>   the card.
+> - The gift card is charged before the main payment, so a declined main payment leaves a gift card
+>   hold behind.
+> - The card token from applying the gift card may be reused at checkout, although Square tokens are
+>   normally single-use.
+> - The "enable" setting only hides the form; the Square scripts still load when it is off.
+>
+> If you ran this version, check your Square dashboard for gift card payments that were never
+> completed.
+
 This is a pre-release and hasn't been tested on a live shop yet! YMMV use at your own risk.
 
 Square Gift Cards allows you to accept gift card information at checkout, and checks against Square to see what balance remains for the gift card in question. 
