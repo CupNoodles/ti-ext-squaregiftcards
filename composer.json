@@ -1,0 +1,63 @@
+{
+    "name": "cupnoodles/ti-ext-squaregiftcards",
+    "type": "tastyigniter-package",
+    "license": "MIT",
+    "description": "Let customers pay for part or all of an order with a Square gift card at TastyIgniter checkout.",
+    "authors": [
+        {
+            "name": "CupNoodles"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "tastyigniter/core": "^v4.5",
+        "tastyigniter/ti-ext-cart": "^v4.5",
+        "tastyigniter/ti-ext-payregister": "^v4.4",
+        "square/square": "^47.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.2",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "sampoyigi/testbench": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CupNoodles\\SquareGiftCards\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CupNoodles\\SquareGiftCards\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "tastyigniter-extension": {
+            "code": "cupnoodles.squaregiftcards",
+            "name": "Square Gift Cards",
+            "icon": {
+                "class": "fa fa-gift",
+                "color": "#FFFFFF",
+                "backgroundColor": "#1B294B"
+            },
+            "homepage": "https://github.com/CupNoodles/ti-ext-squaregiftcards"
+        },
+        "branch-alias": {
+            "dev-master": "4.0.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true,
+            "composer/installers": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test:lint": "vendor/bin/pint --test --ansi",
+        "test:lint-fix": "vendor/bin/pint --ansi",
+        "test:pest": "vendor/bin/pest"
+    }
+}
